@@ -19,7 +19,7 @@ export function init(){
   Object.assign(process.env,{
     OPENFILM_HOME:join(home,'OpenFilmHome'), OPENFILM_LIBRARY:join(home,'Projects'),
     OPENFILM_SAVED:join(home,'Assets'),OPENFILM_EXPORTS:join(home,'Exports'),
-    PLAYWRIGHT_BROWSERS_PATH:join(home,'Cache/browsers'),OPENFILM_NO_BROWSER:'1',
+    PLAYWRIGHT_BROWSERS_PATH:join(home,'Cache/browsers'),OPENFILM_NO_BROWSER:'1',OPENFILM_NO_UPDATE_CHECK:'1',
     XDG_CACHE_HOME:join(home,'Cache'),TMPDIR:dir(join(home,'Cache/tmp')),
     PATH:join(root,'.runtime/bin')+':'+process.env.PATH
   })
