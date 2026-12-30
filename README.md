@@ -4,6 +4,13 @@
 
 ## 第一次使用
 
+新电脑可从[公开仓库](https://github.com/yin135714-code/AI-Video-Editor)获取源码。已有本地副本时直接进入其目录，跳过克隆。
+
+```bash
+git clone https://github.com/yin135714-code/AI-Video-Editor.git "$HOME/Projects/AI-Video-Editor"
+cd "$HOME/Projects/AI-Video-Editor"
+```
+
 在项目根目录执行一次。下载的模型和运行文件留在这台电脑。
 
 ```bash
