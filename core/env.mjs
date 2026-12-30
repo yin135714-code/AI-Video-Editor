@@ -39,7 +39,7 @@ export function write(p,data){
 export function read(p,def){return existsSync(p)?JSON.parse(readFileSync(p,'utf8')):def}
 export function run(program,args,cwd=root){
   try{return execFileSync(program,args.map(String),{cwd,encoding:'utf8',maxBuffer:32*1024*1024,stdio:['ignore','pipe','pipe']}).trim()}
-  catch(e){throw Error([program,e.stdout,e.stderr,e.code].filter(Boolean).join('\n').slice(-4500),{cause:e})}
+  catch(e){throw Error([program,e.stdout,e.stderr,e.code].filter(Boolean).join('\n').replace(/([?&]key=)[^&\s]+/g,'$1***').slice(-4500),{cause:e})}
 }
 export const of=(cwd,...args)=>run(process.execPath,[cli,...args],cwd);
 export const probe=p=>JSON.parse(run('ffprobe',['-v','error','-show_streams','-show_format','-of','json',p]));

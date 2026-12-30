@@ -18,7 +18,16 @@ const dbq = (ctx, sql) => ctx.db.prepare(sql)
 const clip = x => Math.max(0, Math.min(1, x))
 const rnd = val => Number(val.toFixed(4))
 const uniq = xs => [...new Set(xs.filter(Boolean))]
-const normalize = text => String(text ?? '').normalize('NFKC').toLowerCase().replace(/[\p{P}\s]+/gu, '')
+let script
+function normalize(text) {
+  const clean = String(text ?? '').normalize('NFKC').toLowerCase().replace(/[\p{P}\s]+/gu, '')
+  if (!/[\u3400-\u9fff]/.test(clean)) return clean
+  if (!script) {
+    const {t2s} = JSON.parse(readFileSync(new URL('./zh-script.json',import.meta.resolve('openfilm/kernel/speech')),'utf8'))
+    script = new Map(t2s.match(/../gu).map(x=>[...x]))
+  }
+  return [...clean].map(c=>script.get(c)||c).join('')
+}
 const visual = kind => ['video', 'image'].includes(kind)
 const overlap = (a, b) => a.start < b.end && b.start < a.end
 const stem = p => join(dirname(p), parse(p).name).normalize('NFC').toLowerCase()
